@@ -45,7 +45,7 @@ func UpdateArticle(article *Article) error {
 	return nil
 }
 
-func DeleteTask(id uint) error {
+func DeleteArticle(id uint) error {
 	err := config.DB.Where("ID = ?", id).Delete(&Article{}).Error
 
 	if err != nil {
