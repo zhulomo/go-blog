@@ -13,7 +13,7 @@ func Login(username, password string) (string, error) {
 	}
 
 	user, err := repository.GetUserByUsername(username)
-	if err != nil {
+	if err != nil || user == nil {
 
 		return "", dto.AppError{Code: 404, Msg: "user does not exist", Err: err}
 	}

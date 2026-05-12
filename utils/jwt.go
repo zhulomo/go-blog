@@ -1,6 +1,7 @@
 package utils
 
 import (
+	"errors"
 	"os"
 	"time"
 
@@ -9,6 +10,7 @@ import (
 
 var jwtSecret []byte
 
+// InitJwt 从环境变量初始化 JWT 密钥。
 func InitJwt() {
 	secret := os.Getenv("JWT_SECRET")
 	if secret == "" {
@@ -43,11 +45,16 @@ func GenerateToken(userID uint, username string, role string) (string, error) {
 	return token.SignedString(jwtSecret)
 }
 
+// ParseToken 解析并校验 JWT。
 func ParseToken(tokenString string) (*MyClaims, error) {
 	token, err := jwt.ParseWithClaims(
 		tokenString,
 		&MyClaims{},
 		func(token *jwt.Token) (interface{}, error) {
+			// 只接受 HMAC 签名算法，避免算法被替换。
+			if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+				return nil, errors.New("unexpected signing method")
+			}
 			return jwtSecret, nil
 		},
 	)
@@ -59,5 +66,5 @@ func ParseToken(tokenString string) (*MyClaims, error) {
 	if claims, ok := token.Claims.(*MyClaims); ok && token.Valid {
 		return claims, nil
 	}
-	return nil, err
+	return nil, errors.New("invalid token claims")
 }

@@ -12,7 +12,7 @@ CREATE TABLE users (
 CREATE TABLE articles (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
     title VARCHAR(255) NOT NULL,
-    decription VARCHAR(500),
+    description VARCHAR(500),
     content text NOT NULL,
     status VARCHAR(20) DEFAULT 'draft',
     cover_image VARCHAR(255),
@@ -29,7 +29,7 @@ CREATE TABLE articles (
 
 CREATE TABLE comments (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    content TEXT NOT NULL,
+    content VARCHAR(255) NOT NULL,
     article_id BIGINT NOT NULL,
     user_id BIGINT NOT NULL,
     parent_id BIGINT,
@@ -54,6 +54,3 @@ CREATE TABLE comments (
     REFERENCES comments(id)
     ON DELETE CASCADE
 );
-
-INSERT INTO users (username, password, role)
-VALUES ('admin', '123456', 'admin');
